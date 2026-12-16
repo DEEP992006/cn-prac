@@ -1,0 +1,85 @@
+CN Practical 8, 9, 10 — Ready Pack
+====================================
+
+PRACTICAL 8: TELNET  (08-Telnet-Ready.pkt)
+------------------------------------------
+Topology: PC-Admin (192.168.1.10) ---- Switch S1 (VLAN 1: 192.168.1.5)
+Switch config ready hai. Config file: 08-Telnet-S1-Config.txt
+
+Steps:
+1. Packet Tracer me 08-Telnet-Ready.pkt kholo.
+2. PC-Admin pe click karo -> Desktop -> Command Prompt.
+3. Pehle ping karo (alag line, phir Enter):
+   ping 192.168.1.5
+4. Reply aaye to telnet karo:
+   telnet 192.168.1.5
+5. Password mange to: cisco
+6. Switch prompt aa jaye to: enable
+7. Enable password: class
+
+Yaad rakho:
+- ping/telnet PC ke Command Prompt me chalte hain.
+- enable/config Switch ke CLI me chalte hain.
+- Dono ek hi line me kabhi mat likho.
+
+Viva:
+- Telnet port 23 use karta hai.
+- Telnet plain text hai, password dikh sakta hai. Isliye SSH better hai.
+
+PRACTICAL 9: SSH  (09-SSH-Ready.pkt)
+------------------------------------
+Topology: PC-Admin (192.168.1.10) ---- Switch S1 (VLAN 1: 192.168.1.2)
+Switch config ready hai. Config file: 09-SSH-S1-Config.txt
+Username: admin | Password: adminpass123
+
+Steps:
+1. Packet Tracer me 09-SSH-Ready.pkt kholo.
+2. PC-Admin -> Desktop -> Command Prompt.
+3. Pehle ping:
+   ping 192.168.1.2
+4. Phir SSH login:
+   ssh -l admin 192.168.1.2
+5. Password: adminpass123
+6. Login ho jaye to switch prompt S1> dikhega.
+7. Proof ke liye telnet try karo:
+   telnet 192.168.1.2
+   Ye fail hoga, kyunki switch par sirf SSH allowed hai.
+
+SSH config ke main points:
+- hostname + ip domain-name (RSA key ke liye zaroori)
+- crypto key generate rsa (1024)
+- ip ssh version 2
+- username admin ... secret
+- line vty: transport input ssh + login local
+
+Viva:
+- SSH port 22 use karta hai, encrypted hota hai.
+- RSA key hostname + domain name se banti hai.
+
+PRACTICAL 10: TCP / UDP SOCKETS  (10-TCP-UDP-Sockets folder)
+-------------------------------------------------------------
+Ye practical Packet Tracer ka nahi hai. Ye Python code hai,
+do terminal me chalega. .pkt file iske liye nahi banti.
+
+TCP chalana:
+1. Terminal 1: python tcp_server.py
+2. Terminal 2: python tcp_client.py
+3. Client me message likho, server par dikhega aur reply aayega.
+
+UDP chalana:
+1. Terminal 1: python udp_server.py
+2. Terminal 2: python udp_client.py
+3. Client me message likho, server par dikhega aur reply aayega.
+
+Farak yaad rakho:
+- TCP: pehle connection banta hai (connect/accept), phir data.
+  Reliable hai, data miss nahi hota. SOCK_STREAM.
+- UDP: connection nahi banta, seedha data bhej dete hain.
+  Fast hai, guarantee nahi. SOCK_DGRAM.
+
+Note:
+- 8 aur 9 ki .pkt files ready/configured hain taaki tum login
+  practice kar sako. Exam me config khud likhna padega, isliye
+  config .txt files ek baar dekh ke bina dekhe likhne ki practice karo.
+- .pkt source: GitHub CyberSphinxxx/Cisco-Packet-Tracer-Labs
+  (simulator tested labs).
