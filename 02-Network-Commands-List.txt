@@ -1,0 +1,147 @@
+CN PRACTICAL 2: BASIC NETWORK COMMANDS
+======================================
+Aim: Basic network commands aur network configuration
+commands study karna.
+
+PART A: PC COMMAND PROMPT COMMANDS (order me)
+---------------------------------------------
+1.  ipconfig
+    PC ka IP address, subnet mask, gateway dikhata hai.
+    Output: IPv4 Address . . . : 192.168.1.11
+
+2.  ipconfig /all
+    Poori detail: MAC address, DHCP, DNS sab dikhata hai.
+    Output: Physical Address . . : 00-04-9A-A2-21-01
+
+3.  ping 192.168.1.12
+    Dusra PC zinda hai ya nahi, ye test karta hai.
+    Output: Reply from 192.168.1.12: bytes=32 time<1ms TTL=128
+
+4.  ping -t 192.168.1.12
+    Ping lagatar chalta rehta hai, Ctrl+C se rukta hai.
+    Output: Reply from 192.168.1.12: bytes=32 time<1ms TTL=128
+
+5.  tracert 192.168.1.12
+    Packet kis-kis raste (hop) se gaya, ye dikhata hai.
+    Output: 1  <1 ms  <1 ms  <1 ms  192.168.1.12
+
+6.  arp -a
+    IP ke saamne MAC address ki table dikhata hai.
+    Output: 192.168.1.12   00-04-9a-a2-21-02   dynamic
+
+7.  netstat
+    Abhi chal rahe connections dikhata hai.
+    Output: TCP  192.168.1.11:5000  192.168.1.12:80  ESTABLISHED
+
+8.  netstat -an
+    Saare connections aur listening ports number me dikhata hai.
+    Output: TCP  0.0.0.0:23  0.0.0.0:0  LISTENING
+
+9.  nslookup google.com
+    Website ke naam ko IP address me badal ke dikhata hai (DNS test).
+    Output: Name: google.com  Address: 142.250.72.14
+
+10. hostname
+    PC ka naam dikhata hai.
+    Output: PC0
+
+11. getmac
+    PC ka MAC address dikhata hai.
+    Output: 00-04-9A-A2-21-01
+
+12. route print
+    Routing table dikhata hai - packet kahan jayega.
+    Output: 0.0.0.0  0.0.0.0  192.168.1.1  192.168.1.11
+
+13. telnet 192.168.1.5
+    Switch/router ko remote chalane ke liye login (port 23).
+    Output: User Access Verification / Password:
+
+14. ssh -l admin 192.168.1.2
+    SSH se secure remote login (port 22, encrypted).
+    Output: admin@192.168.1.2's password:
+
+15. ftp 192.168.1.20
+    Server se file bhejne/lene ke liye (port 21).
+    Output: 230 User logged in
+
+PART B: CISCO SWITCH/ROUTER COMMANDS (order me)
+-----------------------------------------------
+1.  enable
+    User mode se Privileged mode me jata hai. Prompt: Switch#
+
+2.  disable
+    Privileged mode se wapas User mode. Prompt: Switch>
+
+3.  configure terminal
+    Configuration mode me jata hai. Prompt: Switch(config)#
+
+4.  hostname S1
+    Device ka naam badalta hai. Prompt: S1(config)#
+
+5.  interface vlan 1
+    Switch ke management interface me jata hai.
+    Prompt: S1(config-if)#
+
+6.  ip address 192.168.1.5 255.255.255.0
+    Interface ko IP address deta hai.
+
+7.  no shutdown
+    Interface ko ON karta hai. Band interface = no kaam.
+
+8.  exit
+    Ek mode peeche jata hai.
+
+9.  end
+    Seedha Privileged mode par wapas. Prompt: S1#
+
+10. show ip interface brief
+    Saare interface aur unke IP ek nazar me.
+    Output: Vlan1  192.168.1.5  up  up
+
+11. show running-config
+    Abhi chal rahi poori configuration dikhata hai.
+
+12. show startup-config
+    Save ki hui configuration dikhata hai.
+
+13. show vlan brief
+    VLAN ki list aur unke ports dikhata hai.
+
+14. show mac address-table
+    Kis port par kaunsa MAC hai, ye dikhata hai.
+
+15. copy running-config startup-config
+    Config save karta hai, restart ke baad bhi rehti hai.
+    (write memory bhi yahi kaam karta hai)
+
+16. ping 192.168.1.11
+    Switch se PC ko ping test.
+
+17. line vty 0 15
+    Remote login (Telnet/SSH) wali lines me jata hai.
+
+18. password cisco
+    VTY line par telnet password lagata hai.
+
+19. login
+    Password maangna ON karta hai.
+
+20. enable secret class
+    Enable mode ka encrypted password lagata hai.
+
+PART C: VIVA KE LIYE YAAD RAKHO
+-------------------------------
+- ping = dusra device zinda hai ya nahi (ICMP protocol).
+- tracert = packet ke raste ke saare hop.
+- arp = IP ko MAC me badalna.
+- nslookup = naam ko IP me badalna (DNS).
+- netstat = chal rahe connections aur ports.
+- ipconfig = apna IP, mask, gateway.
+- Telnet port 23 (plain text), SSH port 22 (encrypted).
+- FTP port 21, DNS port 53, HTTP port 80.
+- enable = Privileged mode, configure terminal = config mode.
+- no shutdown = interface ON.
+- copy running-config startup-config = config save.
+- show running-config = abhi ki config,
+  show startup-config = save ki hui config.
